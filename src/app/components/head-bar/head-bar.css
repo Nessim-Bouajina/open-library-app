@@ -7,7 +7,9 @@
 	color: #f9fafb;
 	border-bottom: 1px solid rgba(148, 163, 184, 0.14);
 	box-shadow: 0 10px 24px rgba(2, 6, 23, 0.45);
-  position: static;
+  position: sticky;
+	top: 0;
+	z-index: 20;
 }
 
 .head-bar__container {
