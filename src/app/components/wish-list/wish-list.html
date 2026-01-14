@@ -1,0 +1,34 @@
+<section class="wish-list">
+	<h2 class="wish-list__title">WishList</h2>
+
+	<p class="wish-list__empty" *ngIf="(wishlist.items$ | async)?.length === 0">
+		Aucun livre dans la WishList.
+	</p>
+
+	<div class="wish-grid" *ngIf="(wishlist.items$ | async) as items">
+		<div class="wish-card" *ngFor="let item of items">
+			<a class="wish-card__link" [routerLink]="['/books', item.id]">
+				<img
+					*ngIf="item.coverId"
+					class="wish-card__cover"
+					[src]="getCoverUrl(item.coverId)"
+					[alt]="item.title"
+					loading="lazy"
+				/>
+				<div
+					class="wish-card__cover wish-card__cover--placeholder"
+					*ngIf="!item.coverId"
+				>
+					No cover
+				</div>
+
+				<div class="wish-card__title">{{ item.title }}</div>
+				<div class="wish-card__meta" *ngIf="item.year">{{ item.year }}</div>
+			</a>
+
+			<button class="wish-card__remove" type="button" (click)="remove(item.id)">
+				Supprimer
+			</button>
+		</div>
+	</div>
+</section>

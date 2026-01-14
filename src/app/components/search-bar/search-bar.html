@@ -1,0 +1,31 @@
+<section class="search-bar-host">
+	<div class="search-bar">
+		<div class="search-bar__field">
+			<label class="search-bar__label" for="searchTitle">Titre</label>
+			<input
+				id="searchTitle"
+				class="search-bar__input"
+				type="text"
+				placeholder="Rechercher par titre..."
+				[(ngModel)]="title"
+				(ngModelChange)="onTitleChange($event)"
+			/>
+		</div>
+
+		<div class="search-bar__field">
+			<label class="search-bar__label" for="searchYear">Année</label>
+			<input
+				id="searchYear"
+				class="search-bar__input"
+				type="text"
+				inputmode="numeric"
+				pattern="\\d*"
+				placeholder="Ex: 2015"
+				[(ngModel)]="year"
+				(ngModelChange)="onYearChange($event)"
+			/>
+		</div>
+
+		<button class="search-bar__reset" type="button" (click)="reset()">Réinitialiser</button>
+	</div>
+</section>

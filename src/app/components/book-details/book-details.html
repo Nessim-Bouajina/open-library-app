@@ -1,0 +1,50 @@
+<section class="book-details">
+	<div class="book-details__top">
+		<button class="book-details__back" type="button" (click)="goBack()">← Retour</button>
+		<div class="book-details__actions">
+			<button
+				class="book-details__btn"
+				type="button"
+				(click)="addToWishList()"
+				*ngIf="!isInWishList()"
+			>
+				Ajouter au WishList
+			</button>
+			<button
+				class="book-details__btn book-details__btn--danger"
+				type="button"
+				(click)="removeFromWishList()"
+				*ngIf="isInWishList()"
+			>
+				Retirer du WishList
+			</button>
+		</div>
+	</div>
+	<p class="book-details__notice" *ngIf="wishListMessage">{{ wishListMessage }}</p>
+
+	<p class="book-details__status" *ngIf="isLoading">Chargement...</p>
+	<p class="book-details__error" *ngIf="!isLoading && errorMessage">{{ errorMessage }}</p>
+
+	<div class="book-details__content" *ngIf="!isLoading && !errorMessage && book">
+		<img
+			*ngIf="book?.covers?.length"
+			class="book-details__cover"
+			[src]="getCoverUrlFromWork()"
+			[alt]="book?.title ?? 'Couverture'"
+		/>
+
+		<div>
+			<h2 class="book-details__title">{{ book?.title }}</h2>
+			<p class="book-details__subtitle" *ngIf="getSubtitleText()">
+				{{ getSubtitleText() }}
+			</p>
+			<p class="book-details__meta" *ngIf="getEditionYear()">
+				Année d’édition : {{ getEditionYear() }}
+			</p>
+			<p class="book-details__desc" *ngIf="getDescriptionText()">
+				<span class="book-details__desc-label">Description:</span>
+				{{ getDescriptionText() }}
+			</p>
+		</div>
+	</div>
+</section>
